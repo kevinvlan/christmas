@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Definitely Not a Scam 🎄</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        height: 100vh;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(120deg, #ffdde1, #cce7ff);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .card {
+        background: rgba(255, 255, 255, 0.9);
+        padding: 30px 25px;
+        width: 90%;
+        max-width: 360px;
+        border-radius: 22px;
+        text-align: center;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        animation: floatIn 1s ease;
+    }
+
+    h1 {
+        font-size: 22px;
+        margin-bottom: 10px;
+    }
+
+    p {
+        font-size: 14px;
+        color: #555;
+        margin-bottom: 25px;
+    }
+
+    input {
+        width: 100%;
+        padding: 14px;
+        margin-bottom: 15px;
+        border-radius: 14px;
+        border: 1px solid #ddd;
+        font-size: 15px;
+    }
+
+    button {
+        width: 100%;
+        padding: 14px;
+        border-radius: 14px;
+        border: none;
+        background: #ff6b81;
+        color: white;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    button:hover {
+        background: #ff4757;
+    }
+
+    .hint {
+        margin-top: 15px;
+        font-size: 12px;
+        color: #888;
+    }
+
+    @keyframes floatIn {
+        from {
+            transform: translateY(30px);
+            opacity: 0;
+        }
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Background Christmas Music -->
+<audio id="bgm" loop>
+    <source src="christmas.mp3" type="audio/mpeg">
+    Your browser does not support audio.
+</audio>
+
+
+<div class="card">
+    <h1>🎄 Definitely Not a Scam</h1>
+    <p>
+        Hi Peng 🙂<br>
+        This is totally safe.<br>
+        
+    </p>
+
+    <input type="text" id="username" placeholder="Username" />
+    <input type="password" id="password" placeholder="Password" />
+
+    <button onclick="login()">Enter</button>
+
+    <div class="hint">
+        Hint: yourname/drug 
+    </div>
+</div>
+
+<script>
+    const correctUsername = "peng";
+    const correctPassword = "cocaine";
+
+    function login() {
+        const user = document.getElementById("username").value.toLowerCase();
+        const pass = document.getElementById("password").value;
+
+        // Play music after user interaction (mobile-friendly)
+        document.getElementById("bgm").play();
+
+        if (user === correctUsername && pass === correctPassword) {
+            window.location.href = "page2.html";
+        } else {
+            alert("Wrong 😝 Try again");
+        }
+    }
+</script>
+
+</body>
+</html>

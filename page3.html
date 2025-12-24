@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mini Game</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+    body {
+        margin: 0;
+        overflow: hidden;
+        background: linear-gradient(120deg, #cce5ff, #ffd6e0);
+        font-family: 'Poppins', sans-serif;
+    }
+
+    #score {
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: white;
+        padding: 12px 26px;
+        border-radius: 14px;
+        font-size: 20px;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+
+    .gift {
+        position: fixed;
+        font-size: 40px;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+
+<div id="score">Score: 0 / 10</div>
+
+<script>
+let score = 0;
+let ended = false;
+const interval = setInterval(dropGift, 800);
+
+function dropGift() {
+    if (ended) return;
+
+    const g = document.createElement("div");
+    g.className = "gift";
+    g.textContent = "🎁";
+    g.style.left = Math.random() * 90 + "vw";
+    g.style.top = "-40px";
+    document.body.appendChild(g);
+
+    const fall = setInterval(() => {
+        g.style.top = g.offsetTop + 4 + "px";
+        if (g.offsetTop > window.innerHeight) {
+            g.remove();
+            clearInterval(fall);
+        }
+    }, 20);
+
+    g.onclick = () => {
+        if (ended) return;
+        score++;
+        document.getElementById("score").innerText = `Score: ${score} / 10`;
+        g.remove();
+        clearInterval(fall);
+
+        if (score >= 10) {
+            ended = true;
+            clearInterval(interval);
+            setTimeout(() => {
+                window.location.href = "page4.html";
+            }, 400);
+        }
+    };
+}
+</script>
+
+</body>
+</html>
